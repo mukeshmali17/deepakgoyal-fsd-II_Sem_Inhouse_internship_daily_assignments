@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events | Pravah 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;700&family=Noto+Serif+Devanagari:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html"><span class="hindi">प्रवाह</span> 2026</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="events.html">Events</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="sponsors.html">Sponsors</a>
+      <a href="team.html">Team</a>
+      <a href="contact.html">Contact</a>
+      <a href="celebrity.html">Celebrity</a>
+    </nav>
+  </header>
+
+  <section class="page-section">
+    <div class="section-heading">
+      <p class="eyebrow">Event Listing</p>
+      <h2>Discover the full festival schedule</h2>
+    </div>
+
+    <div id="allEventsContainer" class="all-events-container"></div>
+  </section>
+
+  <footer>
+    <p>© 2026 Pravah Festival. Crafted for energy, creativity and celebration.</p>
+  </footer>
+
+  <script>
+    const categories = {
+      technical: {
+        title: 'Technical Events (SKIT Pravah)',
+        items: [
+          { name: 'Hackathon Sprint', desc: 'Solve real-world challenges with your team.', venue: 'Innovation Lab' },
+          { name: 'Robotics Arena', desc: 'Build and battle your machine.', venue: 'Robotics Hall' },
+          { name: 'AI Showcase', desc: 'Present your smartest innovation.', venue: 'Tech Block Auditorium' }
+        ]
+      },
+      cultural: {
+        title: 'Cultural Events (SKIT Pravah)',
+        items: [
+          { name: 'Dance Battle', desc: 'Show your rhythm and stage presence.', venue: 'Main Stage' },
+          { name: 'Music Night', desc: 'Perform solo or with a band.', venue: 'Open Air Theater' },
+          { name: 'Fashion Parade', desc: 'Walk the runway with confidence.', venue: 'Event Lawn' }
+        ]
+      },
+      sports: {
+        title: 'Sports Events (SKIT Pravah)',
+        items: [
+          { name: 'Cricket Cup', desc: 'Fast-paced matches and team spirit.', venue: 'Sports Ground' },
+          { name: 'Football Fiesta', desc: 'A battle of skill and stamina.', venue: 'Sports Ground' },
+          { name: 'Badminton Challenge', desc: 'Precision and power in every rally.', venue: 'Indoor Court' },
+          { name: 'Athletics Sprint', desc: 'Run, jump and break your limit.', venue: 'Athletics Track' }
+        ]
+      },
+      workshops: {
+        title: 'Workshops (SKIT Pravah)',
+        items: [
+          { name: 'Design Thinking Lab', desc: 'Craft solutions with creative thinking.', venue: 'Workshop Hall' },
+          { name: 'Startup Connect', desc: 'Learn from founders and mentors.', venue: 'Conference Room' },
+          { name: 'Photography Basics', desc: 'Capture stories through your lens.', venue: 'Media Lab' }
+        ]
+      }
+    };
+
+    function renderAllCategories() {
+      const container = document.getElementById('allEventsContainer');
+      let html = '';
+
+      Object.keys(categories).forEach(key => {
+        const data = categories[key];
+        html += `
+          <div class="subcategory-section">
+            <div class="subcategory-head">
+              <h3>${data.title}</h3>
+              <p>Tap an event to register instantly.</p>
+            </div>
+            <div class="subcategory-grid">
+        `;
+
+        html += data.items.map(item => `
+          <a class="subcategory-card" href="register.html?event=${encodeURIComponent(item.name)}&venue=${encodeURIComponent(item.venue || '')}">
+            <h4>${item.name}</h4>
+            <p>${item.desc}</p>
+            <p class="venue">Venue: ${item.venue}</p>
+          </a>
+        `).join('');
+
+        html += `
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    renderAllCategories();
+  </script>
