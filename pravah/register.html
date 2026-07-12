@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | Pravah 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;700&family=Noto+Serif+Devanagari:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html"><span class="hindi">प्रवाह</span> 2026</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="index.html#events">Events</a>
+      <a href="venue.html">Venue</a>
+      <a href="celebrity.html">Celebrity</a>
+      <a href="memories.html">Memories</a>
+    </nav>
+  </header>
+
+  <section class="page-section">
+    <div class="section-heading">
+      <p class="eyebrow">Event Registration</p>
+      <h2>Register for <span id="eventName">Event</span></h2>
+    </div>
+
+    <form class="form-card" id="registrationForm">
+      <input type="hidden" name="event" id="eventInput">
+      <input type="hidden" name="venue" id="venueInput">
+      <label>
+        Full Name
+        <input type="text" name="fullName" placeholder="Enter your full name" required>
+      </label>
+      <label>
+        College ID
+        <input type="text" name="collegeId" placeholder="Enter college ID" required>
+      </label>
+      <label>
+        College Mail ID
+        <input type="email" name="collegeEmail" placeholder="Enter college email" required>
+      </label>
+      <label>
+        Phone Number
+        <input type="tel" name="phone" placeholder="Enter contact number" required>
+      </label>
+      <label>
+        College / Department
+        <input type="text" name="collegeDept" placeholder="Enter college or department" required>
+      </label>
+      <label>
+        Additional Details
+        <textarea name="details" rows="4" placeholder="Share team members or any notes"></textarea>
+      </label>
+      <button type="submit" class="btn">Submit Registration</button>
+    </form>
+  </section>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const eventName = params.get('event') || 'Selected Event';
+    const venueName = params.get('venue') || '';
+    document.getElementById('eventName').textContent = eventName;
+    document.getElementById('eventInput').value = eventName;
+    document.getElementById('venueInput').value = venueName;
+
+    document.getElementById('registrationForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      // For now just show a confirmation and log the data. Integration with backend can be added later.
+      const formData = new FormData(e.target);
+      const data = Object.fromEntries(formData.entries());
+      console.log('Registration submitted', data);
+      alert('Registration submitted for ' + (data.event || eventName) + '. Thank you!');
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

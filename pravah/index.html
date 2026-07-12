@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pravah 2026 | Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;700&family=Noto+Serif+Devanagari:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="aurora"></div>
+  <div class="particles" aria-hidden="true"></div>
+  <div class="mandala mandala-1"></div>
+  <div class="mandala mandala-2"></div>
+  <div class="floating-symbols" aria-hidden="true">
+    <span>🎭</span>
+    <span>✨</span>
+    <span>🎼</span>
+    <span>🏛️</span>
+  </div>
+
+  <header>
+    <a class="logo" href="index.html"><span class="hindi">प्रवाह</span> 2026</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="events.html">Events</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="sponsors.html">Sponsors</a>
+      <a href="team.html">Team</a>
+      <a href="contact.html">Contact</a>
+      <a href="celebrity.html">Celebrity</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">The Pulse of Celebration</p>
+      <h1><span class="hindi">प्रवाह</span> 2026</h1>
+      <h2>Where talent meets energy</h2>
+      <p>Experience a vibrant mix of technology, culture, sports, and unforgettable moments in one grand festival.</p>
+      <div class="hero-actions">
+        <a href="#events" class="btn">Explore Events</a>
+        <a href="venue.html" class="btn btn-secondary">Visit Venue</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about-section">
+    <div class="section-heading">
+      <p class="eyebrow">About the Festival</p>
+      <h2>Why <span class="hindi">प्रवाह</span> stands apart</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-card">
+        <h3>Techno-Cultural Magic</h3>
+        <p>From coding battles to stage performances, every corner of the campus becomes a celebration of creativity and innovation.</p>
+      </div>
+      <div class="about-card">
+        <h3>Sports & Spirit</h3>
+        <p>Competitive games, team energy, and thrilling matches bring together students from every discipline.</p>
+      </div>
+      <div class="about-card">
+        <h3>Memorable Experiences</h3>
+        <p>Live acts, interactive workshops, celebrity moments, and cherished memories make Pravah unforgettable.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="events" class="events-section">
+    <div class="section-heading">
+      <p class="eyebrow">Festival Highlights</p>
+      <h2>Choose your vibe</h2>
+    </div>
+
+    <div class="category-grid">
+      <button class="category-card" data-category="technical">
+        <h3>Technical</h3>
+        <p>Hackathons, robotics, coding, AI challenges</p>
+      </button>
+      <button class="category-card" data-category="cultural">
+        <h3>Cultural</h3>
+        <p>Dance, music, drama, fashion and art</p>
+      </button>
+      <button class="category-card active" data-category="sports">
+        <h3>Sports</h3>
+        <p>Cricket, football, badminton, athletics</p>
+      </button>
+      <button class="category-card" data-category="workshops">
+        <h3>Workshops</h3>
+        <p>Live sessions, startup talks, creative labs</p>
+      </button>
+    </div>
+
+    <div class="subcategory-section">
+      <div class="subcategory-head">
+        <h3 id="subcategoryTitle">Sports Events</h3>
+        <p>Tap an event to register instantly.</p>
+      </div>
+      <div id="subcategoryGrid" class="subcategory-grid"></div>
+    </div>
+  </section>
+
+  <section class="quick-links-section">
+    <div class="section-heading">
+      <p class="eyebrow">Explore More</p>
+      <h2>Discover the festival journey</h2>
+    </div>
+    <div class="quick-grid">
+      <a class="quick-card" href="events.html">
+        <h3>Event Listing</h3>
+        <p>Browse the full festival schedule, categories, and event highlights.</p>
+      </a>
+      <a class="quick-card" href="event-details.html">
+        <h3>Event Details</h3>
+        <p>Explore detailed event info, timing, rules, and registration steps.</p>
+      </a>
+      <a class="quick-card" href="gallery.html">
+        <h3>Gallery</h3>
+        <p>See the energy, performances, and unforgettable moments from past editions.</p>
+      </a>
+      <a class="quick-card" href="sponsors.html">
+        <h3>Sponsors</h3>
+        <p>Meet the partners and brands powering the festival experience.</p>
+      </a>
+      <a class="quick-card" href="team.html">
+        <h3>Team</h3>
+        <p>Know the organizers, coordinators, and volunteers behind Pravah.</p>
+      </a>
+      <a class="quick-card" href="contact.html">
+        <h3>Contact</h3>
+        <p>Get in touch with the event team for inquiries and support.</p>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Pravah Festival. Crafted for energy, creativity and celebration.</p>
+  </footer>
+
+  <script>
+    const categories = {
+      technical: {
+        title: 'Technical Events (SKIT Pravah)',
+        items: [
+          { name: 'Hackathon Sprint', desc: 'Solve real-world challenges with your team.', venue: 'Innovation Lab' },
+          { name: 'Robotics Arena', desc: 'Build and battle your machine.', venue: 'Robotics Hall' },
+          { name: 'AI Showcase', desc: 'Present your smartest innovation.', venue: 'Tech Block Auditorium' }
+        ]
+      },
+      cultural: {
+        title: 'Cultural Events (SKIT Pravah)',
+        items: [
+          { name: 'Dance Battle', desc: 'Show your rhythm and stage presence.', venue: 'Main Stage' },
+          { name: 'Music Night', desc: 'Perform solo or with a band.', venue: 'Open Air Theater' },
+          { name: 'Fashion Parade', desc: 'Walk the runway with confidence.', venue: 'Event Lawn' }
+        ]
+      },
+      sports: {
+        title: 'Sports Events (SKIT Pravah)',
+        items: [
+          { name: 'Cricket Cup', desc: 'Fast-paced matches and team spirit.', venue: 'Sports Ground' },
+          { name: 'Football Fiesta', desc: 'A battle of skill and stamina.', venue: 'Sports Ground' },
+          { name: 'Badminton Challenge', desc: 'Precision and power in every rally.', venue: 'Indoor Court' },
+          { name: 'Athletics Sprint', desc: 'Run, jump and break your limit.', venue: 'Athletics Track' }
+        ]
+      },
+      workshops: {
+        title: 'Workshops (SKIT Pravah)',
+        items: [
+          { name: 'Design Thinking Lab', desc: 'Craft solutions with creative thinking.', venue: 'Workshop Hall' },
+          { name: 'Startup Connect', desc: 'Learn from founders and mentors.', venue: 'Conference Room' },
+          { name: 'Photography Basics', desc: 'Capture stories through your lens.', venue: 'Media Lab' }
+        ]
+      }
+    };
+
+    const grid = document.getElementById('subcategoryGrid');
+    const title = document.getElementById('subcategoryTitle');
+    const buttons = document.querySelectorAll('.category-card');
+
+    function renderCategory(key) {
+      const data = categories[key];
+      title.textContent = data.title;
+      grid.innerHTML = data.items.map(item => `
+        <a class="subcategory-card" href="register.html?event=${encodeURIComponent(item.name)}&venue=${encodeURIComponent(item.venue || '')}">
+          <h4>${item.name}</h4>
+          <p>${item.desc}</p>
+          <p class="venue">Venue: ${item.venue}</p>
+        </a>
+      `).join('');
+    }
+
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        buttons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+        renderCategory(button.dataset.category);
+      });
+    });
+
+    renderCategory('sports');
+  </script>
+</body>
+</html>
